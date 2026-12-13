@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데일리툴킷 | 글자수·날짜·퍼센트·단위·연차 계산기 6종</title>
+  <meta name="description" content="글자수와 바이트, D-day와 음력, 할인율과 100g당 단가, 평수와 단위, 연차 발생일수, 만 나이와 띠까지. 매일 쓰는 계산을 브라우저에서 바로 처리하는 무료 도구 6종과 실전 가이드 6편.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="google-adsense-account" content="ca-pub-2724184968728867">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/daily-util-kit/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="데일리툴킷">
+  <meta property="og:title" content="데일리툴킷 | 매일 쓰는 계산 도구 6종">
+  <meta property="og:description" content="글자수·바이트, D-day·음력, 할인율·단가 비교, 평수·단위 환산, 연차, 만 나이. 설치 없이 브라우저에서 바로 계산합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/daily-util-kit/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/site.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "데일리툴킷",
+    "alternateName": "DailyUtil Kit",
+    "url": "https://asas907595-jpg.github.io/daily-util-kit/",
+    "inLanguage": "ko-KR",
+    "description": "글자수·바이트, 날짜·D-day, 퍼센트·단가, 단위·평수, 연차, 만 나이를 계산하는 무료 생활 도구 모음",
+    "publisher": { "@type": "Organization", "name": "데일리툴킷", "email": "asas907593@gmail.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-head">
+    <div class="shell head-in">
+      <a class="brand" href="./index.html" aria-label="데일리툴킷 홈">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/>
+            <rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/>
+            <rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/>
+            <rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span>데일리툴킷<em>DAILYUTIL KIT</em></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="./index.html" aria-current="page">홈</a>
+        <a href="./index.html#tools">도구</a>
+        <a href="./guides/index.html">가이드</a>
+        <a href="./about.html">소개</a>
+        <a href="./contact.html">문의</a>
+      </nav>
+      <button class="nav-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="nav-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow"><i aria-hidden="true"></i> 설치 없이 바로 쓰는 생활 계산 도구</span>
+          <h1>매일 쓰는 계산과 단위,<br><span>한 화면에서</span> 끝냅니다.</h1>
+          <p class="lede">
+            글자수와 바이트, D-day와 음력, 할인율과 100g당 단가, 평수와 단위, 연차 발생일수, 만 나이와 띠.
+            자주 찾는 계산을 6개의 도구로 묶었습니다. 회원가입도 앱 설치도 없습니다.
+          </p>
+          <ul class="hero-points">
+            <li>입력값은 서버로 전송되지 않음</li>
+            <li>모바일·키보드 최적화</li>
+            <li>공식과 예시를 함께 정리한 가이드</li>
+          </ul>
+        </div>
+
+        <div class="launcher" role="search">
+          <div class="launcher-label"><span>빠른 실행</span><span aria-hidden="true">6 TOOLS</span></div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input class="search-input" id="quickFind" type="search" placeholder="도구 검색 (예: 바이트, 평수, 연차)" autocomplete="off" aria-label="도구 검색">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <ul class="quick-list" id="quickList">
+            <li><a href="./tools/text-count.html" data-quick="tool-text"><span class="qi" aria-hidden="true">01</span>글자수·바이트 계산기<span class="qk">텍스트</span></a></li>
+            <li><a href="./tools/dday.html" data-quick="tool-date"><span class="qi" aria-hidden="true">02</span>D-day·음력·기념일 계산기<span class="qk">날짜</span></a></li>
+            <li><a href="./tools/percent.html" data-quick="tool-money"><span class="qi" aria-hidden="true">03</span>퍼센트·할인·단가 비교<span class="qk">계산</span></a></li>
+            <li><a href="./tools/unit-convert.html" data-quick="tool-unit"><span class="qi" aria-hidden="true">04</span>평수·단위 변환기<span class="qk">단위</span></a></li>
+            <li><a href="./tools/leave-days.html" data-quick="tool-work"><span class="qi" aria-hidden="true">05</span>연차 발생일수 계산기<span class="qk">회사</span></a></li>
+            <li><a href="./tools/age.html" data-quick="tool-life"><span class="qi" aria-hidden="true">06</span>만 나이·띠·별자리<span class="qk">생활</span></a></li>
+          </ul>
+          <p class="quick-empty" id="quickEmpty" hidden>찾는 도구가 없습니다. 아래 목록에서 골라 보세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>오늘 바로 쓰는 도구 6종</h2>
+            <p>각 도구는 입력하는 즉시 결과가 바뀝니다. 결과를 복사해 문서나 메시지에 붙여 넣으세요.</p>
+          </div>
+          <a class="section-more" href="./guides/index.html">가이드 전체 보기</a>
+        </div>
+
+        <div class="chips" role="group" aria-label="도구 분류">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="chip" type="button" data-filter="text" aria-pressed="false">텍스트</button>
+          <button class="chip" type="button" data-filter="date" aria-pressed="false">날짜</button>
+          <button class="chip" type="button" data-filter="money" aria-pressed="false">퍼센트·단가</button>
+          <button class="chip" type="button" data-filter="unit" aria-pressed="false">단위·평수</button>
+          <button class="chip" type="button" data-filter="work" aria-pressed="false">회사·생활</button>
+        </div>
+
+        <ul class="tool-grid">
+          <li>
+            <a class="tool-card" id="tool-text" href="./tools/text-count.html" data-tool-item data-cat="text" data-keywords="글자수 바이트 원고지 자소서 자기소개서 문자 utf-8 euc-kr 공백">
+              <div class="tool-top">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 6h14M5 10h9M5 14h11M5 18h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span class="tool-no">01 / TEXT</span>
+              </div>
+              <h3>글자수·바이트 계산기</h3>
+              <p>공백 포함·제외 글자수, 줄바꿈, UTF-8·EUC-KR 바이트, 200자 원고지 매수까지 실시간으로 셉니다.</p>
+              <div class="tool-foot"><span class="tag">자소서</span><span class="tag">문자</span><span class="go" aria-hidden="true">→</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="tool-card" id="tool-date" href="./tools/dday.html" data-tool-item data-cat="date" data-keywords="디데이 d-day 날짜 음력 양력 기념일 100일 1000일 주년 제사 생일">
+              <div class="tool-top">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span class="tool-no">02 / DATE</span>
+              </div>
+              <h3>날짜·D-day·음력 계산기</h3>
+              <p>D-day, 두 날짜 사이 일수, N일째 되는 날, 100일·1000일 기념일, 음력 생일의 올해 양력 날짜를 계산합니다.</p>
+              <div class="tool-foot"><span class="tag">D-day</span><span class="tag">음력</span><span class="go" aria-hidden="true">→</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="tool-card" id="tool-money" href="./tools/percent.html" data-tool-item data-cat="money" data-keywords="퍼센트 할인율 증감률 단가 100g 100ml 가격비교 마트 최저가 부가세">
+              <div class="tool-top">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.6" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="16.5" r="2.6" stroke="currentColor" stroke-width="1.7"/></svg>
+                </span>
+                <span class="tool-no">03 / CALC</span>
+              </div>
+              <h3>퍼센트·할인·단가 비교</h3>
+              <p>값의 몇 %, 증감률, 할인가와 할인율 역산, 부가세, 100g·100mL당 단가로 두 상품 중 싼 쪽을 가립니다.</p>
+              <div class="tool-foot"><span class="tag">할인</span><span class="tag">단가</span><span class="go" aria-hidden="true">→</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="tool-card" id="tool-unit" href="./tools/unit-convert.html" data-tool-item data-cat="unit" data-keywords="평수 제곱미터 ㎡ 평 변환 길이 무게 부피 온도 인치 파운드 리터">
+              <div class="tool-top">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="8" width="19" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span class="tool-no">04 / UNIT</span>
+              </div>
+              <h3>평수·단위 변환기</h3>
+              <p>㎡와 평, 길이·무게·부피·온도를 한 번에 환산합니다. 84㎡가 몇 평인지, 1근이 몇 g인지 바로 확인하세요.</p>
+              <div class="tool-foot"><span class="tag">평수</span><span class="tag">환산</span><span class="go" aria-hidden="true">→</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="tool-card" id="tool-work" href="./tools/leave-days.html" data-tool-item data-cat="work" data-keywords="연차 발생일수 근로기준법 휴가 연차수당 입사일 회계연도">
+              <div class="tool-top">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span class="tool-no">05 / WORK</span>
+              </div>
+              <h3>연차 발생일수 계산기</h3>
+              <p>입사일만 넣으면 1년 미만 월개근 연차와 근속연수별 연차, 잔여일수, 미사용 연차수당까지 계산합니다.</p>
+              <div class="tool-foot"><span class="tag">연차</span><span class="tag">수당</span><span class="go" aria-hidden="true">→</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="tool-card" id="tool-life" href="./tools/age.html" data-tool-item data-cat="work" data-keywords="만나이 띠 별자리 한국나이 연나이 생일 음력 나이 계산">
+              <div class="tool-top">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M5.5 20v-6.5a2 2 0 012-2h9a2 2 0 012 2V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 11.5V8.5M12 11.5V7M15 11.5V8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span class="tool-no">06 / LIFE</span>
+              </div>
+              <h3>만 나이·띠·별자리</h3>
+              <p>만 나이와 세는 나이, 연 나이를 함께 보여 주고 띠와 별자리, 다음 생일까지 남은 날도 알려 줍니다.</p>
+              <div class="tool-foot"><span class="tag">만 나이</span><span class="tag">띠</span><span class="go" aria-hidden="true">→</span></div>
+            </a>
+          </li>
+        </ul>
+        <p class="center-note" id="toolEmpty" hidden>조건에 맞는 도구가 없습니다. 다른 검색어나 분류를 선택해 보세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>계산기보다 중요한 것은 기준</h2>
+            <p>같은 숫자도 어떤 법과 규칙을 쓰느냐에 따라 답이 달라집니다. 공식과 예시를 가이드에 정리했습니다.</p>
+          </div>
+          <a class="section-more" href="./guides/index.html">가이드 6편</a>
+        </div>
+        <ul class="related">
+          <li><a href="./guides/text-byte-count.html">글자수와 바이트의 차이<small>UTF-8 3바이트, EUC-KR 2바이트가 만드는 실제 탈락 사례</small></a></li>
+          <li><a href="./guides/unit-price-comparison.html">100g당 단가로 최저가 고르기<small>용량이 다를 때 가격만 비교하면 속는 이유</small></a></li>
+          <li><a href="./guides/apartment-area-pyeong.html">전용면적·공급면적과 평수<small>84㎡가 34평이 아닌 이유, 계약면적까지</small></a></li>
+          <li><a href="./guides/annual-leave-calculation.html">연차 발생 원리와 계산법<small>1년 미만 11일, 3년 이상 2년마다 1일</small></a></li>
+          <li><a href="./guides/lunar-birthday-memorial.html">음력 생일·제사 날짜 계산<small>윤달과 30일 생일을 처리하는 기준</small></a></li>
+          <li><a href="./guides/legal-age-2023.html">만 나이 통일법 이후의 나이<small>취학·병역·연금은 어떤 나이를 쓸까</small></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="grid-3">
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">1</span><h2>입력은 내 브라우저에만</h2></div>
+            <p style="margin:0;color:var(--muted);font-size:.9rem">모든 계산은 자바스크립트로 기기 안에서 끝납니다. 글자수에 붙여 넣은 자기소개서나 연차 계산에 넣은 입사일이 서버로 저장되지 않습니다.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">2</span><h2>숫자와 기준을 함께</h2></div>
+            <p style="margin:0;color:var(--muted);font-size:.9rem">결과만 보여 주지 않고 적용한 공식, 법 조항, 반올림 기준을 함께 표시합니다. 숫자가 왜 그렇게 나왔는지 확인할 수 있습니다.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">3</span><h2>손과 키보드 모두</h2></div>
+            <p style="margin:0;color:var(--muted);font-size:.9rem">입력하면 즉시 갱신되고, <kbd>/</kbd> 키로 도구를 찾고, 탭 키만으로 계산과 복사까지 끝낼 수 있게 만들었습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>자주 묻는 질문</h2>
+            <p>도구를 쓰기 전에 가장 많이 확인하는 세 가지입니다.</p>
+          </div>
+          <a class="section-more" href="./contact.html">문의하기</a>
+        </div>
+        <details class="faq" open>
+          <summary>계산 결과를 그대로 제출해도 되나요?</summary>
+          <div class="faq-body"><p>글자수·단가·단위처럼 수학적으로 정해진 값은 그대로 써도 됩니다. 다만 연차, 양도세, 나이처럼 법령과 사규가 얽힌 값은 회사 인사규정이나 관할 기관 안내를 마지막에 확인하세요. 각 도구와 가이드에 기준일과 적용 법조항을 적어 두었습니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>입력한 내용이 저장되거나 전송되나요?</summary>
+          <div class="faq-body"><p>아니요. 계산은 브라우저에서 실행되는 자바스크립트로만 처리되며, 입력값을 서버로 보내는 코드가 없습니다. 페이지를 새로고침하면 입력값도 사라집니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>음력 변환은 어느 범위까지 정확한가요?</summary>
+          <div class="faq-body"><p>한국천문연구원(KASI) 음양력 표를 사용하며, 음력 1000년 1월 1일부터 2050년 11월 18일까지 변환합니다. 표 범위를 벗어난 날짜는 계산하지 않고 안내 문구를 보여 줍니다. 양력 1582년 10월 5~14일처럼 달력 개혁으로 존재하지 않는 날짜도 변환하지 않습니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="panel" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f7f6ff,#fff)">
+          <div>
+            <h2 style="font-size:1.2rem;margin-bottom:4px">필요한 계산기가 없나요?</h2>
+            <p style="margin:0;color:var(--muted);font-size:.92rem">메일로 알려 주시면 다음 업데이트에서 우선 검토합니다.</p>
+          </div>
+          <a class="btn btn-primary" href="./contact.html">도구 제안하기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell">
+      <div class="foot-in">
+        <div class="foot-brand">
+          <a class="brand" href="./index.html" aria-label="데일리툴킷 홈">
+            <span class="brand-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/></svg>
+            </span>
+            <span>데일리툴킷<em>DAILYUTIL KIT</em></span>
+          </a>
+          <p>글자수·날짜·퍼센트·단위·연차·나이를 한 화면에서 계산하는 무료 생활 도구 모음입니다. 입력값은 브라우저 안에서만 처리됩니다.</p>
+        </div>
+        <div>
+          <h2>도구</h2>
+          <ul>
+            <li><a href="./tools/text-count.html">글자수·바이트</a></li>
+            <li><a href="./tools/dday.html">D-day·음력</a></li>
+            <li><a href="./tools/percent.html">퍼센트·단가</a></li>
+            <li><a href="./tools/unit-convert.html">평수·단위</a></li>
+            <li><a href="./tools/leave-days.html">연차 계산</a></li>
+            <li><a href="./tools/age.html">만 나이·띠</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>가이드</h2>
+          <ul>
+            <li><a href="./guides/index.html">가이드 전체</a></li>
+            <li><a href="./guides/text-byte-count.html">글자수와 바이트</a></li>
+            <li><a href="./guides/unit-price-comparison.html">단가 비교</a></li>
+            <li><a href="./guides/annual-leave-calculation.html">연차 발생 원리</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>정책</h2>
+          <ul>
+            <li><a href="./about.html">사이트 소개</a></li>
+            <li><a href="./privacy.html">개인정보처리방침</a></li>
+            <li><a href="./terms.html">이용약관</a></li>
+            <li><a href="./contact.html">문의</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-legal">
+        <span>© <span data-year>2026</span> 데일리툴킷</span>
+        <span>asas907593@gmail.com</span>
+        <span class="spacer"></span>
+        <span>계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

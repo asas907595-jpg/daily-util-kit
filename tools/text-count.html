@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글자수 세기·바이트 계산기 (공백 포함/제외·원고지) | 데일리툴킷</title>
+  <meta name="description" content="공백 포함·제외 글자수, 줄바꿈 수, UTF-8과 EUC-KR 바이트, 200자 원고지 매수를 입력하는 즉시 계산합니다. 자기소개서 1,000자, SMS 90바이트처럼 제한 기준 대비 진행률도 함께 보여 줍니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="google-adsense-account" content="ca-pub-2724184968728867">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/daily-util-kit/tools/text-count.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="데일리툴킷">
+  <meta property="og:title" content="글자수 세기·바이트 계산기 | 데일리툴킷">
+  <meta property="og:description" content="공백 포함·제외 글자수와 UTF-8·EUC-KR 바이트, 원고지 매수를 실시간으로 계산합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/daily-util-kit/tools/text-count.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/site.js" defer></script>
+  <script src="../js/lib/text.js" defer></script>
+  <script src="../js/tools/text-count.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "글자수 세기·바이트 계산기",
+        "url": "https://asas907595-jpg.github.io/daily-util-kit/tools/text-count.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://asas907595-jpg.github.io/daily-util-kit/" },
+          { "@type": "ListItem", "position": 2, "name": "글자수·바이트 계산기", "item": "https://asas907595-jpg.github.io/daily-util-kit/tools/text-count.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-head">
+    <div class="shell head-in">
+      <a class="brand" href="../index.html" aria-label="데일리툴킷 홈">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/></svg>
+        </span>
+        <span>데일리툴킷<em>DAILYUTIL KIT</em></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#tools">도구</a>
+        <a href="../guides/index.html">가이드</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+      <button class="nav-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="nav-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="shell">
+      <nav class="crumbs" aria-label="위치"><a href="../index.html">홈</a><span class="sep">/</span><a href="../index.html#tools">도구</a><span class="sep">/</span><span>글자수·바이트</span></nav>
+
+      <div class="page-head">
+        <h1>글자수 세기 &amp; 바이트 계산기</h1>
+        <p class="sub">공백 포함·제외 글자수, 줄 수, UTF-8과 EUC-KR 바이트, 200자 원고지 매수를 입력과 동시에 계산합니다. 자기소개서·보고서·문자 메시지의 제한 기준을 골라 남은 분량도 확인하세요.</p>
+        <div class="page-meta">
+          <span>계산 위치: 내 브라우저</span><span class="dot">·</span><span>기준: UTF-8 / EUC-KR(CP949)</span><span class="dot">·</span><span class="updated">업데이트 2026-12-13</span>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <form class="panel" id="textForm" novalidate>
+          <div class="panel-head"><span class="step-no" aria-hidden="true">1</span><h2>확인할 글 입력</h2><span class="badge">LIVE</span></div>
+          <div class="field">
+            <label for="textInput">글 내용</label>
+            <textarea id="textInput" name="text" spellcheck="false" placeholder="여기에 자기소개서, 보고서, 문자 내용을 붙여 넣으면 바로 계산됩니다." aria-describedby="textHint"></textarea>
+            <p class="hint" id="textHint">붙여 넣은 내용은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="eolSelect">줄바꿈 기준</label>
+              <select id="eolSelect" name="eol">
+                <option value="lf">LF — 1바이트 (맥·리눅스·웹)</option>
+                <option value="crlf">CRLF — 2바이트 (윈도우)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="limitSelect">제한 기준</label>
+              <select id="limitSelect" name="limit">
+                <option value="none">제한 없음</option>
+                <option value="cover">자기소개서 1,000자</option>
+                <option value="report">보고서 500자</option>
+                <option value="blog">블로그 2,000자</option>
+                <option value="x">X(트위터) 280자</option>
+                <option value="sms">SMS 90바이트</option>
+                <option value="lms">LMS 2,000바이트</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="meterWrap" hidden>
+            <div class="field-label">제한 대비 진행률</div>
+            <div class="meter"><span id="meterBar"></span></div>
+            <p class="hint" id="meterText"></p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit">다시 계산</button>
+            <button class="btn btn-ghost" type="button" id="btnSample">예시 넣기</button>
+            <button class="btn btn-ghost" type="button" id="btnCopy">글 복사</button>
+            <button class="btn btn-ghost" type="button" id="btnClear">지우기</button>
+          </div>
+          <p class="hint" id="limitHint">제한을 고르면 진행률이 표시됩니다.</p>
+        </form>
+
+        <div class="result-panel" aria-live="polite">
+          <div class="panel-head"><span class="step-no" aria-hidden="true">2</span><h2>계산 결과</h2><span class="badge">실시간</span></div>
+          <div class="big-result">
+            <span class="num" id="resChars">0</span><span class="unit">자</span>
+            <span class="cap">공백을 포함한 글자수</span>
+          </div>
+          <ul class="stat-list">
+            <li><span>공백 제외 글자수</span><strong id="resNoSpace">0</strong></li>
+            <li><span>단어 수</span><strong id="resWords">0</strong></li>
+            <li><span>줄 수</span><strong id="resLines">0</strong></li>
+            <li><span>줄바꿈 수</span><strong id="resBreaks">0</strong></li>
+            <li class="is-key"><span>UTF-8 바이트</span><strong id="resUtf8">0 B</strong></li>
+            <li class="is-key"><span>EUC-KR 바이트</span><strong id="resLegacy">0 B</strong></li>
+            <li><span>200자 원고지</span><strong id="resSheets">0매</strong></li>
+            <li><span>읽는 시간</span><strong id="resMinutes">0분</strong></li>
+          </ul>
+          <p class="note-line">한글 1자는 UTF-8에서 3바이트, EUC-KR에서 2바이트입니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다.</p>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top:40px">
+        <h2>이 계산기로 확인하는 숫자</h2>
+        <p>글자수 세기는 단순해 보이지만, 실제 제출 화면에서 떨어지는 이유는 대부분 <strong>세는 기준이 다르기</strong> 때문입니다. 이 계산기는 한 화면에서 네 가지 기준을 동시에 보여 줍니다.</p>
+        <ul>
+          <li><strong>공백 포함 글자수</strong> — 띄어쓰기와 줄바꿈까지 한 글자로 셉니다. 자기소개서·블로그 제한의 기본값입니다.</li>
+          <li><strong>공백 제외 글자수</strong> — 띄어쓰기, 탭, 줄바꿈을 빼고 셉니다. 일부 공모전과 번역 분량 기준이 이 방식입니다.</li>
+          <li><strong>UTF-8 바이트</strong> — 웹과 대부분의 API가 쓰는 방식입니다. 한글 3바이트, 영문 1바이트.</li>
+          <li><strong>EUC-KR(CP949) 바이트</strong> — 오래된 관공서·학교 시스템과 문자 발송에서 쓰입니다. 한글 2바이트, 영문 1바이트.</li>
+        </ul>
+
+        <h3>원고지 매수는 어떻게 세나요</h3>
+        <p>200자 원고지 한 장에 200자를 채우는 기준으로, 공백 제외 글자수를 200으로 나눈 뒤 올림합니다. 401자라면 3매, 400자라면 2매입니다. 원고지 계산은 공백을 세지 않는 것이 관례이므로 공백 제외 글자수를 사용합니다.</p>
+
+        <h3>제한 기준별로 무엇을 세는지</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>제한</th><th class="num">기준 분량</th><th>세는 방식</th></tr></thead>
+            <tbody>
+              <tr><td>자기소개서</td><td class="num">1,000자</td><td>공백 포함 글자수</td></tr>
+              <tr><td>보고서 요약</td><td class="num">500자</td><td>공백 포함(기관별로 다름)</td></tr>
+              <tr><td>X(트위터)</td><td class="num">280자</td><td>글자수(한글·영문 동일 취급)</td></tr>
+              <tr><td>SMS 문자</td><td class="num">90바이트</td><td>EUC-KR 바이트</td></tr>
+              <tr><td>LMS 문자</td><td class="num">2,000바이트</td><td>EUC-KR 바이트</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>문자 메시지는 90바이트를 넘으면 LMS로 전환되거나 잘려서 발송될 수 있습니다. 한글 45자, 영문 90자가 경계선입니다. 스마트폰 기본 메시지 앱은 자동으로 나누어 보내지만, 업무용 발송 시스템은 초과분을 잘라내는 경우가 있습니다.</p>
+
+        <div class="callout"><span class="ico" aria-hidden="true">!</span><div>이모지는 UTF-8에서 4바이트로 계산되지만, EUC-KR에는 표현할 수 없어 실제 전송 시 물음표로 바뀌거나 2바이트로 세어지는 경우가 있습니다. 제출용 문서에는 이모지를 쓰지 않는 편이 안전합니다.</div></div>
+      </div>
+
+      <section class="section" aria-labelledby="faqTitle">
+        <div class="section-head"><div><h2 id="faqTitle">자주 묻는 질문</h2><p>글자수와 바이트에서 가장 자주 헷갈리는 부분입니다.</p></div></div>
+        <details class="faq" open>
+          <summary>공백 포함과 공백 제외, 어느 쪽을 제출해야 하나요?</summary>
+          <div class="faq-body"><p>공고문에 적힌 기준을 따라야 합니다. 대부분의 자기소개서와 블로그는 공백 포함 글자수 기준이고, 일부 공모전·번역·원고지 분량은 공백 제외를 씁니다. 공고에 "공백 포함" 또는 "띄어쓰기 포함"이라는 문구가 없으면 공백 포함으로 계산해 두는 편이 안전합니다. 제한에 딱 맞춰 쓰면 상대 시스템이 다르게 세어 초과 처리될 수 있으므로 10~20자 여유를 두세요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>한글이 UTF-8에서 3바이트인데 왜 어떤 곳은 2바이트라고 하나요?</summary>
+          <div class="faq-body"><p>같은 글자라도 인코딩 방식이 다르기 때문입니다. UTF-8은 한글을 3바이트로 저장하고, EUC-KR(CP949)은 2바이트로 저장합니다. 웹 페이지와 대부분의 API는 UTF-8을 쓰지만, 관공서 제출 시스템이나 문자 발송은 여전히 EUC-KR 기준으로 바이트를 세는 곳이 있습니다. 제출처가 어느 쪽인지 모르겠으면 두 값을 모두 확인해 두고 큰 쪽에 맞추는 것이 안전합니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>줄바꿈은 몇 바이트인가요?</summary>
+          <div class="faq-body"><p>웹과 맥·리눅스는 줄바꿈을 LF 1바이트로 저장하고, 윈도우는 CRLF 2바이트를 씁니다. 위 입력란은 브라우저 안에서 LF로 다뤄지므로, 윈도우 기준으로 제출해야 하는 시스템이라면 줄바꿈 기준을 CRLF로 바꿔 확인하세요. 줄 수가 많을수록 차이가 커집니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>계산 결과와 실제 사이트의 카운터가 다릅니다.</summary>
+          <div class="faq-body"><p>사이트마다 세는 단위가 다르기 때문입니다. 어떤 곳은 이모지를 2자로, 어떤 곳은 1자로 세고, 줄바꿈을 글자수에 넣거나 빼기도 합니다. 제출 직전에는 해당 사이트의 카운터를 최종 기준으로 삼고, 이 도구는 미리 분량을 잡는 용도로 쓰세요.</p></div>
+        </details>
+      </section>
+
+      <section class="section" aria-labelledby="relTitle">
+        <div class="section-head"><div><h2 id="relTitle">함께 읽으면 좋은 가이드</h2></div><a class="section-more" href="../guides/index.html">가이드 전체</a></div>
+        <ul class="related">
+          <li><a href="../guides/text-byte-count.html">글자수와 바이트 완벽 정리<small>UTF-8 3바이트 vs EUC-KR 2바이트, 탈락 사례와 안전선</small></a></li>
+          <li><a href="../tools/percent.html">퍼센트·할인·단가 비교<small>할인 문구의 실제 이익 계산</small></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell">
+      <div class="foot-in">
+        <div class="foot-brand">
+          <a class="brand" href="../index.html" aria-label="데일리툴킷 홈">
+            <span class="brand-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/></svg>
+            </span>
+            <span>데일리툴킷<em>DAILYUTIL KIT</em></span>
+          </a>
+          <p>글자수·날짜·퍼센트·단위·연차·나이를 한 화면에서 계산하는 무료 생활 도구 모음입니다. 입력값은 브라우저 안에서만 처리됩니다.</p>
+        </div>
+        <div>
+          <h2>도구</h2>
+          <ul>
+            <li><a href="../tools/text-count.html">글자수·바이트</a></li>
+            <li><a href="../tools/dday.html">D-day·음력</a></li>
+            <li><a href="../tools/percent.html">퍼센트·단가</a></li>
+            <li><a href="../tools/unit-convert.html">평수·단위</a></li>
+            <li><a href="../tools/leave-days.html">연차 계산</a></li>
+            <li><a href="../tools/age.html">만 나이·띠</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>가이드</h2>
+          <ul>
+            <li><a href="../guides/index.html">가이드 전체</a></li>
+            <li><a href="../guides/text-byte-count.html">글자수와 바이트</a></li>
+            <li><a href="../guides/unit-price-comparison.html">단가 비교</a></li>
+            <li><a href="../guides/annual-leave-calculation.html">연차 발생 원리</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>정책</h2>
+          <ul>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../terms.html">이용약관</a></li>
+            <li><a href="../contact.html">문의</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-legal">
+        <span>© <span data-year>2026</span> 데일리툴킷</span>
+        <span>asas907593@gmail.com</span>
+        <span class="spacer"></span>
+        <span>계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

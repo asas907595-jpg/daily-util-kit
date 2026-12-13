@@ -1,0 +1,5 @@
+# 데일리툴킷 (DailyUtil Kit)
+User-agent: *
+Allow: /
+
+Sitemap: https://asas907595-jpg.github.io/daily-util-kit/sitemap.xml

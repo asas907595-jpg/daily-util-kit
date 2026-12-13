@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퍼센트·할인율·증감률·100g당 단가 비교 계산기 | 데일리툴킷</title>
+  <meta name="description" content="값의 몇 퍼센트, 비율, 증감률, 할인가와 할인율 역산, 부가세, 100g·100mL당 단가 비교를 한 화면에서 계산합니다. 용량이 다른 두 상품 중 실제로 싼 쪽을 가려 줍니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="google-adsense-account" content="ca-pub-2724184968728867">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/daily-util-kit/tools/percent.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="데일리툴킷">
+  <meta property="og:title" content="퍼센트·할인·단가 비교 계산기 | 데일리툴킷">
+  <meta property="og:description" content="할인가, 할인율 역산, 증감률, 부가세, 100g당 단가 비교를 한 화면에서 계산합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/daily-util-kit/tools/percent.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/site.js" defer></script>
+  <script src="../js/lib/percent.js" defer></script>
+  <script src="../js/tools/percent.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "퍼센트·할인율·단가 비교 계산기",
+        "url": "https://asas907595-jpg.github.io/daily-util-kit/tools/percent.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://asas907595-jpg.github.io/daily-util-kit/" },
+          { "@type": "ListItem", "position": 2, "name": "퍼센트·할인·단가 비교", "item": "https://asas907595-jpg.github.io/daily-util-kit/tools/percent.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-head">
+    <div class="shell head-in">
+      <a class="brand" href="../index.html" aria-label="데일리툴킷 홈">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/></svg>
+        </span>
+        <span>데일리툴킷<em>DAILYUTIL KIT</em></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#tools">도구</a>
+        <a href="../guides/index.html">가이드</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+      <button class="nav-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="nav-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="shell">
+      <nav class="crumbs" aria-label="위치"><a href="../index.html">홈</a><span class="sep">/</span><a href="../index.html#tools">도구</a><span class="sep">/</span><span>퍼센트·단가</span></nav>
+
+      <div class="page-head">
+        <h1>퍼센트·할인율·단가 비교 계산기</h1>
+        <p class="sub">“30% 할인”이 실제로 얼마인지, 300g 3,900원과 500g 5,200원 중 어느 쪽이 싼지 계산합니다. 값의 몇 %, 증감률, 할인율 역산, 부가세까지 한 화면에 모았습니다.</p>
+        <div class="page-meta">
+          <span>계산 위치: 내 브라우저</span><span class="dot">·</span><span>단가 기준: 100g·100mL·1개</span><span class="dot">·</span><span class="updated">업데이트 2026-12-13</span>
+        </div>
+      </div>
+
+      <form id="percentForm" novalidate>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">%</span><h2>값의 몇 퍼센트</h2></div>
+            <div class="grid-2">
+              <div class="field"><label for="pValue">값</label><input type="text" id="pValue" inputmode="decimal" value="250"></div>
+              <div class="field"><label for="pRate">퍼센트(%)</label><input type="text" id="pRate" inputmode="decimal" value="15"></div>
+            </div>
+            <ul class="stat-list">
+              <li class="is-key"><span>결과</span><strong id="pResult">-</strong></li>
+              <li><span>식</span><strong id="pCap">-</strong></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">A</span><h2>부분은 전체의 몇 %</h2></div>
+            <div class="grid-2">
+              <div class="field"><label for="rPart">부분</label><input type="text" id="rPart" inputmode="decimal" value="30"></div>
+              <div class="field"><label for="rWhole">전체</label><input type="text" id="rWhole" inputmode="decimal" value="200"></div>
+            </div>
+            <ul class="stat-list">
+              <li class="is-key"><span>비율</span><strong id="rResult">-</strong></li>
+              <li><span>계산식</span><strong id="rCap">-</strong></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">↑</span><h2>증감률</h2></div>
+            <div class="grid-2">
+              <div class="field"><label for="cBefore">이전 값</label><input type="text" id="cBefore" inputmode="decimal" value="12000"></div>
+              <div class="field"><label for="cAfter">이후 값</label><input type="text" id="cAfter" inputmode="decimal" value="15000"></div>
+            </div>
+            <ul class="stat-list">
+              <li class="is-key"><span>증감률</span><strong id="cResult">-</strong></li>
+              <li><span>설명</span><strong id="cCap">-</strong></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">↓</span><h2>할인가 계산</h2></div>
+            <div class="grid-2">
+              <div class="field"><label for="dPrice">정가(원)</label><input type="text" id="dPrice" inputmode="numeric" value="29900"></div>
+              <div class="field"><label for="dRate">할인율(%)</label><input type="text" id="dRate" inputmode="decimal" value="30"></div>
+            </div>
+            <ul class="stat-list">
+              <li class="is-key"><span>할인가</span><strong id="dSale">-</strong></li>
+              <li><span>할인액</span><strong id="dSave">-</strong></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">?</span><h2>할인율 역산</h2></div>
+            <div class="grid-2">
+              <div class="field"><label for="oOriginal">정가(원)</label><input type="text" id="oOriginal" inputmode="numeric" value="45900"></div>
+              <div class="field"><label for="oSale">판매가(원)</label><input type="text" id="oSale" inputmode="numeric" value="29900"></div>
+            </div>
+            <ul class="stat-list">
+              <li class="is-key"><span>할인율</span><strong id="oRate">-</strong></li>
+              <li><span>깎인 금액</span><strong id="oSave">-</strong></li>
+              <li><span>식</span><strong id="oCap">-</strong></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="step-no" aria-hidden="true">V</span><h2>부가세 계산</h2></div>
+            <div class="grid-2">
+              <div class="field"><label for="vAmount">금액(원)</label><input type="text" id="vAmount" inputmode="numeric" value="10000"></div>
+              <div class="field">
+                <label for="vMode">금액의 성격</label>
+                <select id="vMode">
+                  <option value="excluded">부가세 별도(공급가)</option>
+                  <option value="included">부가세 포함(총액)</option>
+                </select>
+              </div>
+            </div>
+            <ul class="stat-list">
+              <li><span>공급가</span><strong id="vNet">-</strong></li>
+              <li><span>부가세(10%)</span><strong id="vVat">-</strong></li>
+              <li class="is-key"><span>합계</span><strong id="vGross">-</strong></li>
+            </ul>
+            <p class="note-line" id="vCap"></p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;border-color:var(--brand-line);box-shadow:var(--shadow-md)">
+          <div class="panel-head"><span class="step-no" aria-hidden="true">⇄</span><h2>단위가격 비교 — 어느 쪽이 진짜 싼가</h2><span class="badge">100g / 100mL</span></div>
+          <div class="grid-2">
+            <div>
+              <div class="field-label">상품 A</div>
+              <div class="grid-3">
+                <div class="field"><label for="aPrice">가격(원)</label><input type="text" id="aPrice" inputmode="numeric" value="3900"></div>
+                <div class="field"><label for="aAmount">용량</label><input type="text" id="aAmount" inputmode="decimal" value="300"></div>
+                <div class="field">
+                  <label for="aUnit">단위</label>
+                  <select id="aUnit">
+                    <option value="g">g (100g당)</option>
+                    <option value="ml">mL (100mL당)</option>
+                    <option value="ea">개 (1개당)</option>
+                    <option value="sheet">매 (1매당)</option>
+                    <option value="m">m (1m당)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="field-label">상품 B</div>
+              <div class="grid-3">
+                <div class="field"><label for="bPrice">가격(원)</label><input type="text" id="bPrice" inputmode="numeric" value="5200"></div>
+                <div class="field"><label for="bAmount">용량</label><input type="text" id="bAmount" inputmode="decimal" value="500"></div>
+                <div class="field">
+                  <label for="bUnit">단위</label>
+                  <select id="bUnit">
+                    <option value="g">g (100g당)</option>
+                    <option value="ml">mL (100mL당)</option>
+                    <option value="ea">개 (1개당)</option>
+                    <option value="sheet">매 (1매당)</option>
+                    <option value="m">m (1m당)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="big-result" style="border-top:1px solid var(--line-soft);margin-top:6px;padding-top:14px">
+            <span class="num" id="cmpWinner">-</span><span class="unit">이 더 쌉니다</span>
+            <span class="cap" id="cmpCap">가격과 용량을 입력하면 단위가격을 비교합니다.</span>
+          </div>
+          <ul class="stat-list">
+            <li><span>상품 A 단위가격</span><strong id="cmpA">-</strong></li>
+            <li><span>상품 B 단위가격</span><strong id="cmpB">-</strong></li>
+            <li class="is-key"><span>차이</span><strong id="cmpDiff">-</strong></li>
+          </ul>
+          <p class="note-line">배송비와 쿠폰은 반영하지 않습니다. 실제 결제 총액이 다르면 배송비까지 더해 비교하세요.</p>
+        </div>
+      </form>
+
+      <div class="prose" style="margin-top:40px">
+        <h2>할인율과 단가, 숫자로 확인하는 법</h2>
+        <p>“30% 할인”이라는 문구는 정가를 기준으로 계산합니다. 정가 29,900원의 30%는 8,970원이고, 판매가는 20,930원입니다. 여기서 헷갈리는 것이 <strong>할인율 역산</strong>입니다. 판매가 29,900원이 정가 45,900원의 몇 % 할인인지 구할 때는 깎인 금액을 <em>정가</em>로 나눠야 합니다.</p>
+        <div class="formula">
+          할인가 = 정가 × (1 − 할인율 ÷ 100)<br>
+          할인율 = (정가 − 판매가) ÷ <b>정가</b> × 100<br>
+          증감률 = (이후 − 이전) ÷ <b>이전</b> × 100
+        </div>
+        <p>증감률의 분모가 ‘이전 값’이라는 점도 자주 틀립니다. 12,000원에서 15,000원으로 오르면 25% 인상이고, 15,000원에서 12,000원으로 내리면 20% 인하입니다. 같은 3,000원 차이지만 기준이 달라 퍼센트가 달라집니다.</p>
+
+        <h3>단위가격이 필요한 이유</h3>
+        <p>마트에서 300g 3,900원과 500g 5,200원을 나란히 두면 뒤쪽이 비싸 보입니다. 하지만 100g당으로 바꾸면 1,300원과 1,040원으로, 500g 쪽이 20% 더 쌉니다. 용량이 다르면 가격만으로는 비교가 되지 않습니다.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>상품</th><th class="num">가격</th><th class="num">용량</th><th class="num">100g당</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td class="num">3,900원</td><td class="num">300g</td><td class="num">1,300원</td></tr>
+              <tr><td>B</td><td class="num">5,200원</td><td class="num">500g</td><td class="num">1,040원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>단, 단위가격이 낮다고 항상 유리한 것은 아닙니다. 대용량은 남기면 버리는 양이 생기고, 보관 공간과 유통기한도 비용입니다. 실제로 다 쓸 양인지 먼저 정하고 단위가격을 보세요.</p>
+
+        <h3>배송비와 묶음 구매</h3>
+        <p>단위가격 비교에서 가장 흔한 함정은 배송비입니다. 5,200원 상품에 배송비 3,000원이 붙고 3,900원 상품이 무료배송이면, 1회 구매 총액은 8,200원과 3,900원으로 뒤집힙니다. 여러 개를 살 때는 (상품가 × 수량 + 배송비) ÷ 총 용량으로 다시 계산해야 합니다.</p>
+
+        <div class="callout"><span class="ico" aria-hidden="true">i</span><div>부가세는 일반 과세 기준 10%입니다. 세금계산서를 발행하는 사업자 거래에서는 공급가와 부가세를 나눠 적어야 하므로, 총액에서 공급가를 역산하는 계산이 필요합니다. 공급가 = 총액 ÷ 1.1입니다.</div></div>
+      </div>
+
+      <section class="section" aria-labelledby="faqTitle">
+        <div class="section-head"><div><h2 id="faqTitle">자주 묻는 질문</h2><p>할인과 단가에서 자주 틀리는 계산입니다.</p></div></div>
+        <details class="faq" open>
+          <summary>10% 할인 후 10%를 또 할인하면 20% 할인인가요?</summary>
+          <div class="faq-body"><p>아니요. 10,000원에서 10%를 빼면 9,000원이고, 여기서 다시 10%를 빼면 8,100원입니다. 총 19% 할인입니다. 할인율은 더하지 말고 차례로 곱해야 합니다. 10,000 × 0.9 × 0.9 = 8,100원입니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>100g당 가격이 같은데 왜 총액이 다른가요?</summary>
+          <div class="faq-body"><p>단위가격은 비율일 뿐이라 총 구매액은 용량에 비례합니다. 100g당 1,000원인 300g 상품은 3,000원, 500g 상품은 5,000원입니다. 필요한 양보다 많이 사면 단위가격이 싸도 총지출은 늘어납니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>부가세 포함 금액에서 공급가를 어떻게 구하나요?</summary>
+          <div class="faq-body"><p>총액을 1.1로 나눕니다. 11,000원이면 공급가 10,000원, 부가세 1,000원입니다. 반대로 공급가에 10%를 더하면 총액이 됩니다. 면세 품목이나 간이과세자는 적용률이 다르므로 거래처 기준을 확인하세요.</p></div>
+        </details>
+        <details class="faq">
+          <summary>마트의 ‘1+1’은 몇 % 할인인가요?</summary>
+          <div class="faq-body"><p>같은 상품을 하나 더 주는 것이므로 2개를 1개 가격에 사는 셈입니다. 할인율은 50%입니다. ‘2+1’은 3개를 2개 가격에 사는 것이므로 33.3% 할인입니다. 개수가 늘어날수록 할인율은 낮아집니다.</p></div>
+        </details>
+      </section>
+
+      <section class="section" aria-labelledby="relTitle">
+        <div class="section-head"><div><h2 id="relTitle">함께 읽으면 좋은 가이드</h2></div><a class="section-more" href="../guides/index.html">가이드 전체</a></div>
+        <ul class="related">
+          <li><a href="../guides/unit-price-comparison.html">100g당 단가로 최저가 고르기<small>배송비·묶음·유통기한까지 반영하는 법</small></a></li>
+          <li><a href="../tools/unit-convert.html">평수·단위 변환기<small>용량과 무게 단위를 바꿔 계산</small></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell">
+      <div class="foot-in">
+        <div class="foot-brand">
+          <a class="brand" href="../index.html" aria-label="데일리툴킷 홈">
+            <span class="brand-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8" opacity=".5"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="#fff" stroke-width="1.8"/></svg>
+            </span>
+            <span>데일리툴킷<em>DAILYUTIL KIT</em></span>
+          </a>
+          <p>글자수·날짜·퍼센트·단위·연차·나이를 한 화면에서 계산하는 무료 생활 도구 모음입니다. 입력값은 브라우저 안에서만 처리됩니다.</p>
+        </div>
+        <div>
+          <h2>도구</h2>
+          <ul>
+            <li><a href="../tools/text-count.html">글자수·바이트</a></li>
+            <li><a href="../tools/dday.html">D-day·음력</a></li>
+            <li><a href="../tools/percent.html">퍼센트·단가</a></li>
+            <li><a href="../tools/unit-convert.html">평수·단위</a></li>
+            <li><a href="../tools/leave-days.html">연차 계산</a></li>
+            <li><a href="../tools/age.html">만 나이·띠</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>가이드</h2>
+          <ul>
+            <li><a href="../guides/index.html">가이드 전체</a></li>
+            <li><a href="../guides/text-byte-count.html">글자수와 바이트</a></li>
+            <li><a href="../guides/unit-price-comparison.html">단가 비교</a></li>
+            <li><a href="../guides/annual-leave-calculation.html">연차 발생 원리</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>정책</h2>
+          <ul>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../terms.html">이용약관</a></li>
+            <li><a href="../contact.html">문의</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-legal">
+        <span>© <span data-year>2026</span> 데일리툴킷</span>
+        <span>asas907593@gmail.com</span>
+        <span class="spacer"></span>
+        <span>계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
